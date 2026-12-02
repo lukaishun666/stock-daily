@@ -3,8 +3,8 @@ name: 每日复盘推送 (威科夫+缠论)
 on:
   schedule:
     # GitHub Actions 定时使用 UTC, 北京时间 = UTC + 8
-    # 为避开整点拥堵, 分钟错开到 :07 / :37
-    - cron: '07 1 * * 1-5'    # 北京时间 09:07 盘前 (周一至周五)
+    # 为避开整点拥堵, 分钟错开到 :40 / :37 / :07
+    - cron: '40 0 * * 1-5'    # 北京时间 08:40 盘前 (周一至周五)
     - cron: '37 7 * * 1-5'    # 北京时间 15:37 盘后
     - cron: '07 15 * * 1-5'   # 北京时间 23:07 晚间 (美股开盘后)
   workflow_dispatch:          # 允许在 Actions 页面手动触发测试
@@ -64,7 +64,7 @@ jobs:
             # 用触发本任务的 cron 表达式判断, 不依赖运行时钟
             # (GitHub 定时可能延迟几十分钟, 用时钟会判错时段)
             case "$SCHED" in
-              '07 1 * * 1-5')   echo "value=premarket"  >> $GITHUB_OUTPUT ;;
+              '40 0 * * 1-5')   echo "value=premarket"  >> $GITHUB_OUTPUT ;;
               '37 7 * * 1-5')   echo "value=postmarket" >> $GITHUB_OUTPUT ;;
               '07 15 * * 1-5')  echo "value=evening"    >> $GITHUB_OUTPUT ;;
               *)  # 兜底: 按 UTC 小时推断 (仅当上面都没匹配到)
